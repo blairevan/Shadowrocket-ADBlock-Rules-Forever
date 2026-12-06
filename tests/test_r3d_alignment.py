@@ -180,6 +180,7 @@ class SSOTPolicyAndAlignmentTests(unittest.TestCase):
             "resource-m-r.ad-scope.com.cn",
         ):
             self.assertIn(must_block, ads)
+        self.assertNotIn("analytics.google.com", ads)
         self.assertEqual(len(non_comment_lines(ROOT / "rules/mihomo-hsbc-hk.list")), 10)
         self.assertIn("+.argotunnel.com", non_comment_lines(ROOT / "rules/mihomo-direct.list"))
 

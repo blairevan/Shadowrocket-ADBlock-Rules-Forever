@@ -1,6 +1,6 @@
 # NAME: Unified Ad & Telemetry Blocklist (Shadowrocket DOMAIN-SET)
 # GENERATED_BY: .github/scripts/compile_policy.py
-# TOTAL: 1484 (suffix=757, exact=727)
+# TOTAL: 1483 (suffix=757, exact=726)
 adblock.telemetry.eyeo.com
 adblock.telemetry.getadblock.com
 ping.getadblock.com
@@ -964,7 +964,6 @@ an.mail.ru
 analytics-adv.ozon.ru
 analytics-stage.wildberries.ru
 analytics.adjust.cn
-analytics.google.com
 analytics.mobile.yandex.net
 analytics.oceanengine.com
 analytics.rayjump.com
