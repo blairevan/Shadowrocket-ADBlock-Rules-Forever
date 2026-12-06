@@ -1,0 +1,14 @@
+#!name=彩云天气去广告
+#!desc=移除彩云天气推广活动、弹窗、横幅与开屏广告（不改动 VIP 权益）
+
+[MITM]
+hostname = %APPEND% ad.caiyunapp.com, biz.cyapi.cn, wrapper.cyapi.cn, starplucker.cyapi.cn
+
+[URL Rewrite]
+^https:\/\/ad\.caiyunapp\.com\/ - reject
+^https:\/\/biz\.cyapi\.cn\/(?:p\/v1\/(?:entries|trial_card\/info|banner|popup|ad)|v[0-9]+\/(?:ad|ads|splash|popup|banner|promotion))(?:\?|$|\/) - reject-dict
+^https:\/\/starplucker\.cyapi\.cn\/v[0-9]+\/(?:config\/cypage\/[^\/]+\/conditions|notification\/message_center|operation\/homefeatures|ad|ads|splash|banner|popup)(?:\?|$|\/) - reject-dict
+^https:\/\/wrapper\.cyapi\.cn\/v[0-9]+\/(?:ad|ads|splash|popup|banner)(?:\?|$|\/) - reject-dict
+
+[Script]
+caiyun-ad = type=http-response,pattern=^https:\/\/(?:wrapper|biz)\.cyapi\.cn\/v1\/activity(?:\?|$),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/blairevan/Shadowrocket-ADBlock-Rules-Forever/release/modules/caiyun-ad.js,script-update-interval=0

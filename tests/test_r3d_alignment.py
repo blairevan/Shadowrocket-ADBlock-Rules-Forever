@@ -170,6 +170,8 @@ class SSOTPolicyAndAlignmentTests(unittest.TestCase):
         ads = set(non_comment_lines(ROOT / "rules/mihomo-ads.list"))
         for must_block in (
             "ad.caiyunapp.com",
+            "ad.cyapi.cn",
+            "gather.colorfulclouds.net",
             "+.pos.baidu.com",
             "ad.doubleclick.net",
             "adblock.telemetry.eyeo.com",
@@ -182,7 +184,7 @@ class SSOTPolicyAndAlignmentTests(unittest.TestCase):
         self.assertIn("+.argotunnel.com", non_comment_lines(ROOT / "rules/mihomo-direct.list"))
 
     def test_group_config_alignment_order_and_idempotency(self):
-        """Grouped config pins YouTube/HK-IPLC-3, wires SSOT DOMAIN-SETs, keeps FINAL,PROXY."""
+        """Grouped config pins YouTube/HK-Fallback, wires SSOT DOMAIN-SETs, keeps FINAL,PROXY."""
         once = run_patcher(GROUP_BASE)
         self.assertEqual(run_patcher(once), once)
 
@@ -195,7 +197,11 @@ class SSOTPolicyAndAlignmentTests(unittest.TestCase):
         self.assertIn("fallback-dns-server = https://1.0.0.1/dns-query#proxy", once)
         self.assertIn("always-real-ip = miwifi.com,www.miwifi.com,*.ts.net", once)
         self.assertIn("QQG = select,select=0,policy-regex-filter=^US-macbookm5$", once)
-        self.assertIn("HK-IPLC-3 = select,select=0,policy-regex-filter=IPLC-HK-3", once)
+        self.assertIn(
+            "HK-Fallback = fallback,url=https://cp.cloudflare.com/generate_204,"
+            "interval=600,timeout=5,select=0,policy-regex-filter=HK-1|HK-2-AT",
+            once,
+        )
         self.assertIn(
             "YouTube = select,QQG,PROXY,香港节点,美国节点,policy-select-name=QQG",
             once,
@@ -203,7 +209,7 @@ class SSOTPolicyAndAlignmentTests(unittest.TestCase):
 
         direct_rule = f"DOMAIN-SET,{BLAIR_DIRECT_URL},DIRECT"
         ads_rule = f"DOMAIN-SET,{BLAIR_ADS_URL},REJECT"
-        hsbc_rule = f"DOMAIN-SET,{BLAIR_HSBC_URL},HK-IPLC-3"
+        hsbc_rule = f"DOMAIN-SET,{BLAIR_HSBC_URL},HK-Fallback"
 
         self.assertLess(once.index("DOMAIN-SUFFIX,xyzcdn.net,DIRECT"), once.index(direct_rule))
         self.assertLess(once.index(direct_rule), once.index("/YouTube/YouTube.list,YouTube"))

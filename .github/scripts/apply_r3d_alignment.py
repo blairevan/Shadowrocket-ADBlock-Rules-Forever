@@ -30,7 +30,7 @@ GENERAL_OVERRIDES = (
 
 PINNED_GROUPS = (
     "QQG = select,select=0,policy-regex-filter=^US-macbookm5$",
-    "HK-IPLC-3 = select,select=0,policy-regex-filter=IPLC-HK-3",
+    "HK-Fallback = fallback,url=https://cp.cloudflare.com/generate_204,interval=600,timeout=5,select=0,policy-regex-filter=HK-1|HK-2-AT",
 )
 
 PRE_RULESET_RULES = (
@@ -130,7 +130,7 @@ def patch_general(body: str) -> str:
 
 
 def patch_proxy_groups(body: str) -> tuple[str, bool]:
-    """Pin YouTube to QQG and add HK-IPLC-3 when policy groups are present."""
+    """Pin YouTube to QQG and add HK-Fallback when policy groups are present."""
     body = strip_managed_block(body, GROUPS_BEGIN, GROUPS_END)
     yt_re = re.compile(r"(?m)^YouTube[ \t]*=[ \t]*select,([^\r\n]+)$")
     matches = list(yt_re.finditer(body))
@@ -176,7 +176,7 @@ def patch_rules(body: str, has_groups: bool) -> str:
     if len(yt_matches) != 1:
         raise ValueError("expected exactly one YouTube RULE-SET entry in [Rule]")
 
-    hk_policy = "HK-IPLC-3" if has_groups else "PROXY"
+    hk_policy = "HK-Fallback" if has_groups else "PROXY"
     post_yt_rules = (
         f"DOMAIN-SET,{BLAIR_ADS_URL},REJECT",
         f"DOMAIN-SET,{BLAIR_HSBC_URL},{hk_policy}",

@@ -1,4 +1,4 @@
-# Single Source of Truth: Reward+ & HSBC HK App domains -> HK-IPLC-3
+# Single Source of Truth: Reward+ & HSBC HK App domains -> HK-Fallback
 # Syntax: '+.domain' = domain suffix match; 'domain' = exact host match
 www.redhotoffers.hsbc.com.hk
 rbwm-api.hsbc.com.hk

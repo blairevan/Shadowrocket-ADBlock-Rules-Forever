@@ -796,6 +796,7 @@ ad.bn.netease.com
 ad.bwton.com
 ad.caiyunapp.com
 ad.cyapi.cn
+gather.colorfulclouds.net
 ad.doubleclick.net
 ad.duoduo.link
 ad.iot.360.cn
