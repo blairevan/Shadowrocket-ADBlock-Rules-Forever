@@ -181,6 +181,8 @@ class SSOTPolicyAndAlignmentTests(unittest.TestCase):
         ):
             self.assertIn(must_block, ads)
         self.assertNotIn("analytics.google.com", ads)
+        self.assertNotIn("+.clarity.ms", ads)
+        self.assertNotIn("www.clarity.ms", ads)
         self.assertEqual(len(non_comment_lines(ROOT / "rules/mihomo-hsbc-hk.list")), 10)
         self.assertIn("+.argotunnel.com", non_comment_lines(ROOT / "rules/mihomo-direct.list"))
 
