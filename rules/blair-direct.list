@@ -1,7 +1,9 @@
 # NAME: Explicit Direct Overrides (Shadowrocket DOMAIN-SET)
 # GENERATED_BY: .github/scripts/compile_policy.py
-# TOTAL: 6 (suffix=4, exact=2)
+# TOTAL: 8 (suffix=6, exact=2)
+.alipayplus.com
 .argotunnel.com
+.spaceship.com
 .turgame.com
 .xiaoyuzhoufm.com
 .xyzcdn.net

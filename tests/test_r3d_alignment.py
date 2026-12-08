@@ -184,7 +184,9 @@ class SSOTPolicyAndAlignmentTests(unittest.TestCase):
         self.assertNotIn("+.clarity.ms", ads)
         self.assertNotIn("www.clarity.ms", ads)
         self.assertEqual(len(non_comment_lines(ROOT / "rules/mihomo-hsbc-hk.list")), 10)
-        self.assertIn("+.argotunnel.com", non_comment_lines(ROOT / "rules/mihomo-direct.list"))
+        direct = set(non_comment_lines(ROOT / "rules/mihomo-direct.list"))
+        for must_direct in ("+.argotunnel.com", "+.spaceship.com", "+.alipayplus.com"):
+            self.assertIn(must_direct, direct)
 
     def test_group_config_alignment_order_and_idempotency(self):
         """Grouped config pins YouTube/HK-Fallback, wires SSOT DOMAIN-SETs, keeps FINAL,PROXY."""
